@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.LinkedHashMap;
 
+@CrossOrigin(origins = "https://build-graph-rag-reviewer.vercel.app")
 @RestController
 @RequestMapping("/api/code")
 public class CodeAnalysisController {
