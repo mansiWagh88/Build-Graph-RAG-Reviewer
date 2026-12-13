@@ -13,6 +13,8 @@ import {
 import "@xyflow/react/dist/style.css";
 import "./App.css";
 
+const API_BASE_URL = "https://build-graph-rag-reviewer.onrender.com";
+
 /* =========================================
    METHOD NODE
 ========================================= */
@@ -249,7 +251,9 @@ function App() {
     setError("");
 
     try {
-      const response = await fetch("/api/code/call-graph");
+      const response = await fetch(
+        `${API_BASE_URL}/api/code/call-graph`
+      );
 
       if (!response.ok) {
         throw new Error("Unable to load knowledge graph.");
@@ -308,7 +312,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `/api/code/affected?methodId=${encodeURIComponent(
+        `${API_BASE_URL}/api/code/affected?methodId=${encodeURIComponent(
           method.sourceId
         )}`
       );
@@ -342,13 +346,16 @@ function App() {
     setAnalysisResult("");
 
     try {
-      const response = await fetch("/api/code/analyze", {
-        method: "POST",
-        headers: {
-          "Content-Type": "text/plain"
-        },
-        body: sourceCode
-      });
+      const response = await fetch(
+        `${API_BASE_URL}/api/code/analyze`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain"
+          },
+          body: sourceCode
+        }
+      );
 
       const result = await response.text();
 
@@ -388,15 +395,18 @@ function App() {
     setProjectScanResult("");
 
     try {
-      const response = await fetch("/api/code/analyze-project", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          projectPath: projectPath.trim()
-        })
-      });
+      const response = await fetch(
+        `${API_BASE_URL}/api/code/analyze-project`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            projectPath: projectPath.trim()
+          })
+        }
+      );
 
       const result = await response.text();
 
@@ -440,13 +450,16 @@ function App() {
     setActiveTab("review");
 
     try {
-      const response = await fetch("/api/code/static-review", {
-        method: "POST",
-        headers: {
-          "Content-Type": "text/plain"
-        },
-        body: sourceCode
-      });
+      const response = await fetch(
+        `${API_BASE_URL}/api/code/static-review`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain"
+          },
+          body: sourceCode
+        }
+      );
 
       const result = await response.text();
 
@@ -485,13 +498,16 @@ function App() {
     setActiveTab("review");
 
     try {
-      const response = await fetch("/api/code/ai-review", {
-        method: "POST",
-        headers: {
-          "Content-Type": "text/plain"
-        },
-        body: sourceCode
-      });
+      const response = await fetch(
+        `${API_BASE_URL}/api/code/ai-review`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain"
+          },
+          body: sourceCode
+        }
+      );
 
       const result = await response.text();
 
@@ -527,13 +543,16 @@ function App() {
     setActiveTab("tests");
 
     try {
-      const response = await fetch("/api/code/generate-tests", {
-        method: "POST",
-        headers: {
-          "Content-Type": "text/plain"
-        },
-        body: sourceCode
-      });
+      const response = await fetch(
+        `${API_BASE_URL}/api/code/generate-tests`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain"
+          },
+          body: sourceCode
+        }
+      );
 
       const result = await response.text();
 
@@ -564,16 +583,19 @@ function App() {
     setTestResult("");
 
     try {
-      const response = await fetch("/api/code/verify-test", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          sourceCode,
-          testCode
-        })
-      });
+      const response = await fetch(
+        `${API_BASE_URL}/api/code/verify-test`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            sourceCode,
+            testCode
+          })
+        }
+      );
 
       const result = await response.text();
 
@@ -619,17 +641,20 @@ function App() {
     setGithubReviewResult("");
 
     try {
-      const response = await fetch("/api/code/github-pr-review", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          owner: githubOwner.trim(),
-          repository: githubRepository.trim(),
-          pullNumber
-        })
-      });
+      const response = await fetch(
+        `${API_BASE_URL}/api/code/github-pr-review`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            owner: githubOwner.trim(),
+            repository: githubRepository.trim(),
+            pullNumber
+          })
+        }
+      );
 
       const result = await response.text();
 
@@ -819,7 +844,7 @@ function App() {
       background: "rgba(34, 197, 94, 0.14)",
       color: "#6ee7a0",
       border: "1px solid rgba(34, 197, 94, 0.35)"
-      };
+    };
   }
 
   /* =========================================
