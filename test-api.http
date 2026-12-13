@@ -1,0 +1,13 @@
+
+POST http://localhost:8080/api/code/analyze
+Content-Type: text/plain
+
+public class Student {
+    public int calculateMarks() {
+        return 90;
+    }
+
+    public String getName() {
+        return "Rahul";
+    }
+}

@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph-RAG Code Reviewer</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>Graph<span>RAG</span></h2>
+        <p class="side-label">WORKSPACE</p>
+
+        <div class="nav-item active">⌘ &nbsp; Code Review</div>
+        <div class="nav-item">◈ &nbsp; AI Analysis</div>
+        <div class="nav-item">◎ &nbsp; Knowledge Graph</div>
+
+        <div class="sidebar-bottom">
+            <p>Powered by</p>
+            <strong>Gemini AI + Neo4j</strong>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Code Review Dashboard</h1>
+                <p>Analyze your Java code with AI and Graph-RAG</p>
+            </div>
+            <span class="status">● System Online</span>
+        </header>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Analysis Engine</p>
+                <h2>Gemini AI</h2>
+                <small>AI-powered review</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Knowledge Base</p>
+                <h2>Neo4j</h2>
+                <small>Graph-based context</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Review Mode</p>
+                <h2>Graph-RAG</h2>
+                <small>Context-aware analysis</small>
+            </div>
+
+        </section>
+
+        <!-- CODE REVIEW WORKSPACE -->
+        <section class="workspace">
+
+            <div class="panel editor-panel">
+                <div class="panel-heading">
+                    <h2>Java Code Editor</h2>
+                    <span>JAVA</span>
+                </div>
+
+                <textarea id="codeInput"
+                          placeholder="Paste your Java code here..."></textarea>
+
+                <button id="reviewButton" onclick="reviewCode()">
+                    ✦ Analyze Code
+                </button>
+            </div>
+
+            <div class="panel result-panel">
+                <div class="panel-heading">
+                    <h2>AI Review Results</h2>
+                    <span>GEMINI</span>
+                </div>
+
+                <div id="result" class="result">
+                    <div class="empty-state">
+                        <h3>Ready to Review</h3>
+                        <p>Paste your Java code and click Analyze Code to get AI-powered feedback.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- INTERACTIVE KNOWLEDGE GRAPH -->
+        <section class="panel graph-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Interactive Call Graph</h2>
+                    <p>Explore method relationships and change impact.</p>
+                </div>
+
+                <button id="refreshGraph" onclick="loadCallGraph()">
+                    ↻ Refresh Graph
+                </button>
+            </div>
+
+            <div class="graph-legend">
+                <span><i class="legend-dot normal"></i> Method</span>
+                <span><i class="legend-dot affected"></i> Affected Method</span>
+                <span><i class="legend-dot selected"></i> Selected Method</span>
+            </div>
+
+            <div id="callGraph" class="call-graph">
+                <div class="empty-state">
+                    <h3>Knowledge Graph</h3>
+                    <p>Click Refresh Graph to load your Java method relationships.</p>
+                </div>
+            </div>
+
+            <div id="graphDetails" class="graph-details">
+                <h3>Method Details</h3>
+                <p>Select a method in the graph to view its affected methods.</p>
+            </div>
+
+        </section>
+
+        <footer>
+            Graph-RAG Code Reviewer | AI-Assisted Software Quality Analysis
+        </footer>
+
+    </main>
+</div>
+
+<script src="/script.js"></script>
+</body>
+</html>
