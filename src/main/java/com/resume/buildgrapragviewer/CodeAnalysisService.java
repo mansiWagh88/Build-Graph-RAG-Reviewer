@@ -1,4 +1,3 @@
-
 package com.resume.buildgrapragviewer;
 
 import com.github.javaparser.JavaParser;
@@ -13,6 +12,8 @@ import com.github.javaparser.symbolsolver.resolution.typesolvers.CombinedTypeSol
 import com.github.javaparser.symbolsolver.resolution.typesolvers.JavaParserTypeSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.ReflectionTypeSolver;
 import org.springframework.stereotype.Service;
+import org.eclipse.jgit.api.Git;
+import org.eclipse.jgit.api.errors.GitAPIException;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -104,53 +105,72 @@ public class CodeAnalysisService {
         }
     }
 
-    // New: analyze an entire Java project folder
-    public String analyzeProject(String projectPath) {
+    // Analyze an entire Java project by cloning its public GitHub repository
+    public String analyzeProject(String projectUrl) {
 
-        if (projectPath == null || projectPath.isBlank()) {
+        if (projectUrl == null || projectUrl.isBlank()) {
             throw new IllegalArgumentException(
-                    "Please provide a Java project folder path."
+                    "Please provide a GitHub repository URL."
             );
         }
 
-        Path projectRoot = Path.of(projectPath)
-                .toAbsolutePath()
-                .normalize();
-
-        if (!Files.exists(projectRoot)
-                || !Files.isDirectory(projectRoot)) {
-            throw new IllegalArgumentException(
-                    "The provided project folder does not exist."
-            );
-        }
+        Path temporaryDirectory = null;
+        Git git = null;
 
         try {
-            List<Path> javaFiles;
+            java.net.URI uri = java.net.URI.create(projectUrl.trim());
+            String path = uri.getPath();
 
+            if (!"https".equalsIgnoreCase(uri.getScheme())
+                    || !"github.com".equalsIgnoreCase(uri.getHost())
+                    || path == null) {
+                throw new IllegalArgumentException(
+                        "Please enter a valid GitHub repository URL."
+                );
+            }
+
+            String[] parts = path.replaceAll("^/|/$", "").split("/");
+            if (parts.length != 2 || parts[0].isBlank() || parts[1].isBlank()) {
+                throw new IllegalArgumentException(
+                        "Enter the repository URL only, not a file or folder URL."
+                );
+            }
+
+            String cloneUrl = "https://github.com/" + parts[0] + "/"
+                    + parts[1].replaceFirst("\\.git$", "") + ".git";
+
+            temporaryDirectory = Files.createTempDirectory("graph-rag-github-");
+
+            git = Git.cloneRepository()
+                    .setURI(cloneUrl)
+                    .setDirectory(temporaryDirectory.toFile())
+                    .call();
+
+            // Use a final local variable inside stream lambdas.
+            final Path projectRoot = temporaryDirectory;
+
+            List<Path> javaFiles;
             try (Stream<Path> paths = Files.walk(projectRoot)) {
                 javaFiles = paths
                         .filter(Files::isRegularFile)
-                        .filter(path -> path.toString().endsWith(".java"))
-                        .filter(path -> !isExcluded(path, projectRoot))
+                        .filter(file -> file.toString().endsWith(".java"))
+                        .filter(file -> !isExcluded(file, projectRoot))
                         .sorted()
                         .toList();
             }
 
             if (javaFiles.isEmpty()) {
                 throw new IllegalArgumentException(
-                        "No Java files were found in this project."
+                        "No Java files were found in this GitHub repository."
                 );
             }
 
             Set<Path> sourceRoots = new LinkedHashSet<>();
-
             for (Path file : javaFiles) {
                 Path parent = file.getParent();
-
                 while (parent != null && parent.startsWith(projectRoot)) {
                     if (parent.getFileName() != null
-                            && parent.getFileName().toString()
-                            .equals("java")) {
+                            && parent.getFileName().toString().equals("java")) {
                         sourceRoots.add(parent);
                         break;
                     }
@@ -168,11 +188,17 @@ public class CodeAnalysisService {
                     new ArrayList<>(sourceRoots)
             );
 
-        } catch (IOException exception) {
+        } catch (GitAPIException | IOException exception) {
             throw new IllegalStateException(
-                    "Unable to scan the Java project folder.",
+                    "Unable to clone or analyze the GitHub repository. "
+                            + "Check that the repository is public and the URL is correct.",
                     exception
             );
+        } finally {
+            if (git != null) {
+                git.close();
+            }
+            deleteTemporaryDirectory(temporaryDirectory);
         }
     }
 
