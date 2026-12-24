@@ -96,26 +96,8 @@ public class CodeAnalysisController {
     }
 
     // Verify generated tests
-    @PostMapping("/verify-test")
-    public String verifyGeneratedTest(
-            @RequestBody Map<String, String> request) {
+    // GitHub pull request review
 
-        String sourceCode = request.get("sourceCode");
-        String testCode = request.get("testCode");
-
-        if (sourceCode == null || sourceCode.isBlank()
-                || testCode == null || testCode.isBlank()) {
-
-            throw new IllegalArgumentException(
-                    "Source code and test code are required."
-            );
-        }
-
-        return generatedTestService.verifyGeneratedTest(
-                sourceCode,
-                testCode
-        );
-    }
 
     // Change impact analysis
     @GetMapping("/impact/{methodName}")
@@ -139,29 +121,7 @@ public class CodeAnalysisController {
         return codeMethodRepository.findAffectedMethodsById(methodId);
     }
 
-    // GitHub pull request review
-    @PostMapping("/github-pr-review")
-    public String reviewGitHubPullRequest(
-            @RequestBody Map<String, Object> request) {
 
-        String owner = (String) request.get("owner");
-        String repository = (String) request.get("repository");
-        Object number = request.get("pullNumber");
-
-        if (owner == null || repository == null || number == null) {
-            throw new IllegalArgumentException(
-                    "Owner, repository and pull number are required."
-            );
-        }
-
-        int pullNumber = Integer.parseInt(number.toString());
-
-        return gitHubPRReviewService.reviewPullRequest(
-                owner,
-                repository,
-                pullNumber
-        );
-    }
     // Analyze an entire Java project
     @PostMapping("/analyze-project")
     public String analyzeProject(
