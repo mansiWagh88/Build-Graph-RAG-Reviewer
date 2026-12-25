@@ -110,13 +110,12 @@ function calculateLayout(items, edges, mode, selectedId, affectedIds) {
       groups[depth].push(index);
     });
 
-    Object.entries(groups).forEach(([depth, indices]) => {
-      indices.forEach((index, rowIndex) => {
-        positions[index] = {
-          x: rowIndex * 360,
-          y: Number(depth) * 240
-        };
+    let top = 0;
+    Object.values(groups).forEach((indices) => {
+      indices.forEach((index, i) => {
+        positions[index] = { x: (i % 6) * 320, y: top + Math.floor(i / 6) * 180 };
       });
+      top += Math.ceil(indices.length / 6) * 180 + 120;
     });
   } else if (mode === "Churn") {
     const connectionCount = {};
@@ -197,6 +196,7 @@ function App() {
   const [activeTab, setActiveTab] = useState("details");
   const [activeNav, setActiveNav] = useState("Knowledge Graph");
   const [graphMode, setGraphMode] = useState("Layer");
+  const [classFilter, setClassFilter] = useState("All");
 
   /* SOURCE CODE STATE */
 
@@ -735,7 +735,7 @@ function App() {
         ? String(selectedMethod.sourceId)
         : null;
 
-    const visibleItems =
+    let visibleItems =
       graphMode === "Blast"
         ? selectedId
           ? items.filter(
@@ -746,8 +746,18 @@ function App() {
           : []
         : items;
 
+    if (items.some((item) => item.className === classFilter)) {
+      const own = new Set(items.filter((i) => i.className === classFilter).map((i) => i.id));
+      const keep = new Set(own);
+      edges.forEach((e) => {
+        if (own.has(e.source)) keep.add(e.target);
+        if (own.has(e.target)) keep.add(e.source);
+      });
+      visibleItems = visibleItems.filter((item) => keep.has(item.id));
+    }
+
     const positions = calculateLayout(
-      items,
+      visibleItems,
       edges,
       graphMode,
       selectedId,
@@ -755,7 +765,7 @@ function App() {
     );
 
     const nodes = visibleItems.map((method) => {
-      const index = items.findIndex(
+      const index = visibleItems.findIndex(
         (item) => item.id === method.id
       );
 
@@ -791,9 +801,7 @@ function App() {
   }, [
     methods,
     selectedMethod,
-    affectedMethods,
-    graphMode
-  ]);
+    affectedMethods, graphMode, classFilter]);
 
   /* =========================================
      GROUP METHODS BY CLASS
@@ -1072,6 +1080,13 @@ function App() {
 
           <div className="graph-mode-toolbar">
             <span className="mode-label">VISUALIZATION</span>
+            <select className="graph-mode-button" aria-label="Filter by class"
+              value={classFilter} onChange={(e) => setClassFilter(e.target.value)}>
+              <option value="All">All classes</option>
+              {Object.keys(groupedMethods).sort().map((name) => (
+                <option key={name} value={name}>{name}</option>
+              ))}
+            </select>
 
             {graphModes.map((mode) => (
               <button
@@ -1178,8 +1193,7 @@ function App() {
             !loading &&
             graphData.nodes.length > 0 && (
               <div className="flow-container">
-                <ReactFlow
-                  nodes={graphData.nodes}
+                <ReactFlow key={graphMode + classFilter} nodes={graphData.nodes}
                   edges={graphData.edges}
                   nodeTypes={nodeTypes}
                   onNodeClick={(_, node) => {
@@ -1189,7 +1203,7 @@ function App() {
                   fitView
                   fitViewOptions={{
                     padding: 0.3,
-                    minZoom: 0.35,
+                    minZoom: 0.15,
                     maxZoom: 1
                   }}
                   minZoom={0.15}
