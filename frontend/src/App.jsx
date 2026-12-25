@@ -920,25 +920,6 @@ function App() {
           ))}
         </div>
 
-        <div className="sidebar-section">
-          <p className="section-label">INTEGRATIONS</p>
-
-          <button
-            type="button"
-            className={`nav-item ${
-              activeNav === "GitHub PR Review" ? "active" : ""
-            }`}
-            onClick={() => {
-              setActiveNav("GitHub PR Review");
-              setActiveTab("github");
-              setGithubReviewError("");
-            }}
-          >
-            <span className="nav-symbol">⌑</span>
-            GitHub PR Review
-          </button>
-        </div>
-
         <div className="project-explorer">
           <p className="section-label">METHOD EXPLORER</p>
 
@@ -1639,7 +1620,7 @@ function App() {
                 <h3>Generated Test Verification</h3>
 
                 <p className="muted-text">
-                  Generate Java test cases and execute them against your source code.
+                  Generate Java test cases for your source code.
                 </p>
 
                 <button
@@ -1650,18 +1631,6 @@ function App() {
                   {generatingTests
                     ? "Generating..."
                     : "✦ Generate Tests"}
-                </button>
-
-                <button
-                  className="secondary-button full-button"
-                  onClick={runGeneratedTests}
-                  disabled={
-                    !testCode || generatingTests || runningTests
-                  }
-                >
-                  {runningTests
-                    ? "Running..."
-                    : "▶ Run Generated Tests"}
                 </button>
               </div>
 
