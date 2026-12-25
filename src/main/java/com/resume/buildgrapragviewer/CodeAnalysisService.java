@@ -251,11 +251,8 @@ public class CodeAnalysisService {
 
         List<CodeFile> codeFiles = new ArrayList<>();
 
-        String projectId = projectRoot.toAbsolutePath()
-                .normalize()
-                .toString()
-                .replace("\\", "/");
-
+        String projectId = org.springframework.security.core.context.SecurityContextHolder
+                .getContext().getAuthentication().getName();
         int parsedFiles = 0;
         int parsedMethods = 0;
         int resolvedCalls = 0;

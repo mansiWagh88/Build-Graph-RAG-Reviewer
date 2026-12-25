@@ -1,8 +1,8 @@
-
 package com.resume.buildgrapragviewer;
 
 import org.springframework.data.neo4j.repository.Neo4jRepository;
 import org.springframework.data.neo4j.repository.query.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 import java.util.Map;
@@ -17,20 +17,10 @@ public interface CodeMethodRepository
     );
 
     @Query("""
-        MATCH (changed:CodeMethod {methodName: $methodName})
-        MATCH path = (caller:CodeMethod)-[:CALLS*1..5]->(changed)
-        RETURN collect({
-            id: caller.id,
-            className: caller.className,
-            methodName: caller.methodName,
-            distance: length(path)
-        }) AS affectedMethods
-        """)
-    List<Map<String, Object>> findAffectedMethods(String methodName);
-
-    @Query("""
         MATCH (m:CodeMethod)
+        WHERE m.id STARTS WITH $owner + '::'
         OPTIONAL MATCH (m)-[:CALLS]->(called:CodeMethod)
+        WHERE called.id STARTS WITH $owner + '::'
         RETURN {
             sourceId: m.id,
             sourceClass: m.className,
@@ -41,11 +31,13 @@ public interface CodeMethodRepository
         } AS row
         ORDER BY row.sourceId
         """)
-    List<Map<String, Object>> findCallGraph();
+    List<Map<String, Object>> findCallGraph(@Param("owner") String owner);
 
     @Query("""
         MATCH (changed:CodeMethod {id: $methodId})
+        WHERE changed.id STARTS WITH $owner + '::'
         OPTIONAL MATCH (caller:CodeMethod)-[:CALLS*1..5]->(changed)
+        WHERE caller.id STARTS WITH $owner + '::'
         WITH changed, collect(DISTINCT caller) AS callers
         RETURN {
             methodId: changed.id,
@@ -57,5 +49,7 @@ public interface CodeMethodRepository
             }]
         } AS row
         """)
-    List<Map<String, Object>> findAffectedMethodsById(String methodId);
+    List<Map<String, Object>> findAffectedMethodsById(
+            @Param("methodId") String methodId,
+            @Param("owner") String owner);
 }

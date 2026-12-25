@@ -1,13 +1,12 @@
-
 package com.resume.buildgrapragviewer;
 
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.LinkedHashMap;
 
-@CrossOrigin(origins = "https://build-graph-rag-reviewer.vercel.app")
 @RestController
 @RequestMapping("/api/code")
 public class CodeAnalysisController {
@@ -17,52 +16,38 @@ public class CodeAnalysisController {
     private final GeminiService geminiService;
     private final ChangeImpactService changeImpactService;
     private final CodeMethodRepository codeMethodRepository;
-    private final GeneratedTestService generatedTestService;
-    private final GitHubPRReviewService gitHubPRReviewService;
 
     public CodeAnalysisController(
             CodeAnalysisService codeAnalysisService,
             CodeReviewService codeReviewService,
             GeminiService geminiService,
             ChangeImpactService changeImpactService,
-            CodeMethodRepository codeMethodRepository,
-            GeneratedTestService generatedTestService,
-            GitHubPRReviewService gitHubPRReviewService) {
+            CodeMethodRepository codeMethodRepository) {
 
         this.codeAnalysisService = codeAnalysisService;
         this.codeReviewService = codeReviewService;
         this.geminiService = geminiService;
         this.changeImpactService = changeImpactService;
         this.codeMethodRepository = codeMethodRepository;
-        this.generatedTestService = generatedTestService;
-        this.gitHubPRReviewService = gitHubPRReviewService;
     }
 
-    // Java code analysis
     @PostMapping("/analyze")
     public String analyzeCode(@RequestBody String sourceCode) {
         return codeAnalysisService.analyzeCode(sourceCode);
     }
 
-    // Existing static review endpoint
     @PostMapping("/review")
     public List<String> reviewCode(@RequestBody String sourceCode) {
         return codeReviewService.reviewCode(sourceCode);
     }
 
-    // Structured static review with severity and evidence
     @PostMapping("/static-review")
-    public List<Map<String, Object>> staticReview(
-            @RequestBody String sourceCode) {
-
+    public List<Map<String, Object>> staticReview(@RequestBody String sourceCode) {
         if (sourceCode == null || sourceCode.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Please provide Java source code."
-            );
+            throw new IllegalArgumentException("Please provide Java source code.");
         }
 
-        ReviewRun reviewRun =
-                codeReviewService.reviewCodeWithRun(sourceCode);
+        ReviewRun reviewRun = codeReviewService.reviewCodeWithRun(sourceCode);
 
         if (reviewRun.getFindings() == null) {
             return List.of();
@@ -70,7 +55,6 @@ public class CodeAnalysisController {
 
         return reviewRun.getFindings().stream().map(finding -> {
             Map<String, Object> result = new LinkedHashMap<>();
-
             result.put("id", finding.getId());
             result.put("issueType", finding.getIssueType());
             result.put("description", finding.getDescription());
@@ -78,61 +62,43 @@ public class CodeAnalysisController {
             result.put("suggestion", finding.getSuggestion());
             result.put("lineNumber", finding.getLineNumber());
             result.put("codeEvidence", finding.getCodeEvidence());
-
             return result;
         }).toList();
     }
 
-    // Gemini AI code review
     @PostMapping("/ai-review")
     public String aiReview(@RequestBody String sourceCode) {
         return geminiService.reviewWithGemini(sourceCode);
     }
 
-    // Generate tests
     @PostMapping("/generate-tests")
     public String generateTests(@RequestBody String sourceCode) {
         return geminiService.generateTests(sourceCode);
     }
 
-    // Verify generated tests
-    // GitHub pull request review
-
-
-    // Change impact analysis
     @GetMapping("/impact/{methodName}")
     public List<Map<String, Object>> predictImpact(
-            @PathVariable String methodName) {
-
-        return changeImpactService.predictImpact(methodName);
+            @PathVariable String methodName, Principal user) {
+        return changeImpactService.predictImpact(methodName, user.getName());
     }
 
-    // Get call graph
     @GetMapping("/call-graph")
-    public List<Map<String, Object>> getCallGraph() {
-        return codeMethodRepository.findCallGraph();
+    public List<Map<String, Object>> getCallGraph(Principal user) {
+        return codeMethodRepository.findCallGraph(user.getName());
     }
 
-    // Get affected methods
     @GetMapping("/affected")
     public List<Map<String, Object>> getAffectedMethods(
-            @RequestParam String methodId) {
-
-        return codeMethodRepository.findAffectedMethodsById(methodId);
+            @RequestParam String methodId, Principal user) {
+        return codeMethodRepository.findAffectedMethodsById(methodId, user.getName());
     }
 
-
-    // Analyze an entire Java project
     @PostMapping("/analyze-project")
-    public String analyzeProject(
-            @RequestBody Map<String, String> request) {
-
+    public String analyzeProject(@RequestBody Map<String, String> request) {
         String projectPath = request.get("projectPath");
 
         if (projectPath == null || projectPath.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Project folder path is required."
-            );
+            throw new IllegalArgumentException("Project folder path is required.");
         }
 
         return codeAnalysisService.analyzeProject(projectPath);

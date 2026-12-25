@@ -13,7 +13,8 @@ import {
 import "@xyflow/react/dist/style.css";
 import "./App.css";
 
-const API_BASE_URL = "https://build-graph-rag-reviewer.onrender.com";
+const API_BASE_URL = import.meta.env.VITE_API_URL
+  || "https://build-graph-rag-reviewer.onrender.com";
 
 /* =========================================
    METHOD NODE
