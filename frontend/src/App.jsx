@@ -113,8 +113,8 @@ function calculateLayout(items, edges, mode, selectedId, affectedIds) {
     Object.entries(groups).forEach(([depth, indices]) => {
       indices.forEach((index, rowIndex) => {
         positions[index] = {
-          x: Number(depth) * 470,
-          y: rowIndex * 240
+          x: rowIndex * 360,
+          y: Number(depth) * 240
         };
       });
     });
@@ -196,7 +196,7 @@ function App() {
 
   const [activeTab, setActiveTab] = useState("details");
   const [activeNav, setActiveNav] = useState("Knowledge Graph");
-  const [graphMode, setGraphMode] = useState("Folder");
+  const [graphMode, setGraphMode] = useState("Layer");
 
   /* SOURCE CODE STATE */
 
@@ -367,7 +367,7 @@ function App() {
       setAnalysisResult(result);
       setSelectedMethod(null);
       setAffectedMethods([]);
-      setGraphMode("Folder");
+      setGraphMode("Layer");
       setActiveNav("Knowledge Graph");
       setActiveTab("details");
 
@@ -418,7 +418,7 @@ function App() {
       setProjectScanResult(result);
       setSelectedMethod(null);
       setAffectedMethods([]);
-      setGraphMode("Folder");
+      setGraphMode("Layer");
       setActiveNav("Knowledge Graph");
       setActiveTab("details");
 
