@@ -381,7 +381,7 @@ public class CodeAnalysisService {
                     new ArrayList<>(calledMethods)
             );
         }
-
+        codeFileRepository.deleteWorkspace(projectId);
         // Save all parsed files and their methods to Neo4j
         for (CodeFile codeFile : codeFiles) {
             codeFileRepository.save(codeFile);
