@@ -386,7 +386,7 @@ function App() {
   async function runProjectAnalysis() {
     if (!projectPath.trim()) {
       setProjectScanError(
-        "Please enter your Java project folder path."
+        "Please enter a public GitHub repository URL."
       );
       return;
     }
@@ -1232,7 +1232,7 @@ function App() {
             <div>
               <h2>Project-Wide Java Scanner</h2>
               <p>
-                Scan an entire Java project and build its Knowledge Graph.
+                Scan a public GitHub Java repository and build its Knowledge Graph.
               </p>
             </div>
 
@@ -1244,7 +1244,7 @@ function App() {
             className="github-form-input"
             value={projectPath}
             onChange={(e) => setProjectPath(e.target.value)}
-            placeholder="C:\Users\YourName\IdeaProjects\MyJavaProject"
+            placeholder="https://github.com/username/repository"
             autoComplete="off"
           />
 
