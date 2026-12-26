@@ -1533,3 +1533,28 @@ button:disabled {
 }
 
 
+
+/* Circle nodes */
+.react-flow .method-node {
+  width: 150px;
+  height: 150px;
+  min-width: 0;
+  max-width: none;
+  padding: 14px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+.react-flow .method-node .node-top { justify-content: center; margin: 0; }
+.react-flow .method-node strong,
+.react-flow .method-node small {
+  max-width: 120px;
+  margin: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
