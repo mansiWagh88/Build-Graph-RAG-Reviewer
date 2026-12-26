@@ -28,7 +28,7 @@ export default function Network() {
     function line(a, b, limit) {
       const gap = Math.hypot(a.x - b.x, a.y - b.y);
       if (gap > limit) return;
-      ctx.strokeStyle = `rgba(209,138,77,${0.35 * (1 - gap / limit)})`;
+      ctx.strokeStyle = `rgba(255,77,109,${0.35 * (1 - gap / limit)})`;
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
@@ -42,7 +42,7 @@ export default function Network() {
         d.y += d.vy;
         if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
         if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
-        ctx.fillStyle = "rgba(240,178,122,.8)";
+        ctx.fillStyle = "rgba(255,143,163,.8)";
         ctx.beginPath();
         ctx.arc(d.x, d.y, 2.2, 0, Math.PI * 2);
         ctx.fill();
@@ -69,7 +69,7 @@ export default function Network() {
   return (
     <>
       <style>{`
-        .net { position: fixed; inset: 0; z-index: 0; background: radial-gradient(circle at 80% 10%, #33221a, #0d1317 45%, #090d10); }
+        .net { position: fixed; inset: 0; z-index: 0; background: radial-gradient(circle at 80% 10%, #590d22, #1a070d 45%, #14060b); }
         body .land, body .auth-page { background: transparent; z-index: 1; }
       `}</style>
       <canvas className="net" ref={ref} aria-hidden="true" />

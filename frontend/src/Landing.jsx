@@ -2,29 +2,29 @@ import { useEffect, useState } from "react";
 
 const styles = `
 .land { position: fixed; inset: 0; overflow: auto; text-align: left; color: #eef2f4;
-  background: radial-gradient(circle at 80% 10%, #33221a, #0d1317 45%, #090d10); }
+  background: radial-gradient(circle at 80% 10%, #590d22, #1a070d 45%, #14060b); }
 .land-in { max-width: 1100px; margin: 0 auto; padding: 24px; }
 .land-nav { display: flex; justify-content: space-between; align-items: center; }
 .land-brand { font-size: 26px; font-weight: 800; }
-.land-brand span, .land h1 span { color: #d18a4d; }
+.land-brand span, .land h1 span { color: #ff4d6d; }
 .land-btn { font: inherit; font-weight: 700; cursor: pointer; padding: 12px 24px; border-radius: 999px;
-  border: 1px solid #d18a4d; background: transparent; color: #eef2f4; }
-.land-btn.main { background: linear-gradient(135deg, #e09a5c, #b96f35); color: #111; font-size: 17px; }
+  border: 1px solid #ff4d6d; background: transparent; color: #eef2f4; }
+.land-btn.main { background: linear-gradient(135deg, #ff758f, #c9184a); color: #111; font-size: 17px; }
 .land-btn:hover { filter: brightness(1.15); }
-.land-btn:focus-visible { outline: 3px solid #f0b27a; outline-offset: 3px; }
+.land-btn:focus-visible { outline: 3px solid #ff8fa3; outline-offset: 3px; }
 .land-hero { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; padding: 56px 0; }
 .land-hero > * { flex: 1 1 340px; }
 .land h1 { color: #eef2f4; font-size: clamp(34px, 5vw, 56px); line-height: 1.1; margin: 0 0 18px; }
 .land p { color: #9fb0b8; line-height: 1.6; }
 .land svg { width: 100%; max-width: 440px; }
-.land svg path { stroke: #d18a4d; stroke-width: 2; fill: none; stroke-dasharray: 6 6; }
-.land svg circle { fill: #141c21; stroke: #d18a4d; stroke-width: 3; }
+.land svg path { stroke: #ff4d6d; stroke-width: 2; fill: none; stroke-dasharray: 6 6; }
+.land svg circle { fill: #2a0d17; stroke: #ff4d6d; stroke-width: 3; }
 .land svg text { fill: #eef2f4; font-size: 12px; font-weight: 700; text-anchor: middle; }
 .land svg .changed { stroke: #67d69b; fill: #15281f; }
-.land svg .hit { stroke: #ed7257; }
+.land svg .hit { stroke: #ffb703; }
 .land-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-.land-card { padding: 20px; border-radius: 18px; background: #11181d; border: 1px solid #263137; border-top: 3px solid #d18a4d; }
-.land-card h3 { color: #f0b27a; margin: 0 0 6px; font-size: 17px; }
+.land-card { padding: 20px; border-radius: 18px; background: #220a12; border: 1px solid #4a1a28; border-top: 3px solid #ff4d6d; }
+.land-card h3 { color: #ff8fa3; margin: 0 0 6px; font-size: 17px; }
 .land-back { position: fixed; top: 16px; left: 16px; z-index: 1200; }
 @media (prefers-reduced-motion: no-preference) {
   .land svg path { animation: flow 1.2s linear infinite; }

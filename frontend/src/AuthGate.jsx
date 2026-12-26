@@ -38,17 +38,17 @@ const styles = `
 .auth-card .auth-error { color: #b3261e; margin: 0; }
 
 /* Graph viewer theme */
-.auth-page { background: radial-gradient(circle at top right, #2a1d15, #0d1317 50%, #090d10); }
-.auth-brand span { color: #d18a4d; }
-.auth-hero li::before { color: #d18a4d; }
-.auth-graph path { stroke: #d18a4d; }
-.auth-graph circle { fill: #141c21; stroke: #d18a4d; }
-.auth-card { background: #11181d; color: #eef2f4; border: 1px solid #263137; border-top: 4px solid #d18a4d; }
+.auth-page { background: radial-gradient(circle at top right, #590d22, #1a070d 50%, #14060b); }
+.auth-brand span { color: #ff4d6d; }
+.auth-hero li::before { color: #ff4d6d; }
+.auth-graph path { stroke: #ff4d6d; }
+.auth-graph circle { fill: #2a0d17; stroke: #ff4d6d; }
+.auth-card { background: #220a12; color: #eef2f4; border: 1px solid #4a1a28; border-top: 4px solid #ff4d6d; }
 .auth-card h1 { color: #eef2f4; }
 .auth-card p { color: #8fa0a8; }
-.auth-card input, .auth-card button { background: #0d1317; color: #eef2f4; border-color: #2f3b42; }
-.auth-card button.primary { background: linear-gradient(135deg, #e09a5c, #b96f35); border-color: #d18a4d; color: #111; }
-.auth-card input:focus-visible, .auth-card button:focus-visible { outline-color: #d18a4d; }
+.auth-card input, .auth-card button { background: #1a070d; color: #eef2f4; border-color: #5a2433; }
+.auth-card button.primary { background: linear-gradient(135deg, #ff758f, #c9184a); border-color: #ff4d6d; color: #111; }
+.auth-card input:focus-visible, .auth-card button:focus-visible { outline-color: #ff4d6d; }
 .auth-card .auth-error { color: #ff8a80; }
 
 .pw { position: relative; }
