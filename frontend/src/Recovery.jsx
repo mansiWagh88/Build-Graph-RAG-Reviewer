@@ -1,32 +1,35 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 
+const post = (send, url, body) => send(url, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(body),
+});
+
 export function RecoveryCode({ apiUrl }) {
-  async function create() {
-    if (!window.confirm("Create a new recovery code? Any old code stops working.")) return;
-    const response = await window.fetch(`${apiUrl}/api/code/recovery-code`, { method: "POST" });
-    if (!response.ok) return window.alert("Recovery codes are only for username accounts.");
-    const data = await response.json();
-    window.prompt("Copy this code and keep it safe. It is shown only once.", data.code);
+  async function save() {
+    const email = window.prompt("Enter your email for password reset:");
+    if (!email) return;
+    const response = await post(window.fetch, `${apiUrl}/api/code/recovery-email`, { email });
+    window.alert(response.ok ? "Email saved."
+      : "Could not save. Check the address. Google accounts do not need this.");
   }
-  return <button className="btn" onClick={create}>Code</button>;
+  return <button className="btn" onClick={save}>Recovery email</button>;
 }
 
 export function ForgotPassword({ apiUrl }) {
   const [open, setOpen] = useState(false);
+  const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ username: "", code: "", password: "" });
   const [message, setMessage] = useState("");
 
-  async function reset() {
+  async function submit(path, success) {
     setMessage("Please wait...");
     try {
-      const response = await fetch(`${apiUrl}/api/auth/reset`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      setMessage(response.ok ? "Password changed. You can sign in now."
-        : "Check your username and code. The password needs 8-64 characters.");
+      const response = await post(fetch, `${apiUrl}/api/auth/${path}`, form);
+      setMessage(response.ok ? success : "Check the code and password (8-64 characters).");
+      if (response.ok && path === "forgot") setSent(true);
     } catch {
       setMessage("Cannot reach the server.");
     }
@@ -39,15 +42,19 @@ export function ForgotPassword({ apiUrl }) {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)}>Forgot password?</button>
+      <button type="button" onClick={() => { setOpen(true); setSent(false); setMessage(""); }}>Forgot password?</button>
       {open && createPortal(
         <div style={{ position: "fixed", inset: 0, zIndex: 1300, display: "flex", padding: 20, background: "rgba(0,0,0,.75)" }}>
           <div className="auth-card" style={{ margin: "auto", width: "100%", maxWidth: 380 }}>
             <h1>Reset password</h1>
             {field("username", "Username")}
-            {field("code", "Recovery code")}
-            {field("password", "New password", "password")}
-            <button type="button" className="primary" onClick={reset}>Change password</button>
+            {sent && field("code", "6-digit code")}
+            {sent && field("password", "New password", "password")}
+            {sent ? (
+              <button type="button" className="primary" onClick={() => submit("reset", "Password changed. You can sign in now.")}>Change password</button>
+            ) : (
+              <button type="button" className="primary" onClick={() => submit("forgot", "If this account has an email, a code was sent. Check Spam too.")}>Send code</button>
+            )}
             <button type="button" onClick={() => setOpen(false)}>Close</button>
             <p role="status">{message}</p>
           </div>
