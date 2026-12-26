@@ -89,6 +89,12 @@ export default function Landing({ apiUrl, children }) {
           </svg>
         </div>
 
+        <div className="land-steps">
+          <div><b>1</b>Paste Java code or a GitHub link</div>
+          <div><b>2</b>Explore the method graph</div>
+          <div><b>3</b>Review and test with AI</div>
+        </div>
+
         <div className="land-cards">
           {features.map(([title, text]) => (
             <div className="land-card" key={title}><h3>{title}</h3><p>{text}</p></div>

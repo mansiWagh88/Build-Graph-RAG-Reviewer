@@ -197,6 +197,7 @@ function App() {
   const [activeNav, setActiveNav] = useState("Knowledge Graph");
   const [graphMode, setGraphMode] = useState("Layer");
   const [classFilter, setClassFilter] = useState("All");
+  const [methodQuery, setMethodQuery] = useState("");
 
   /* SOURCE CODE STATE */
 
@@ -940,7 +941,7 @@ function App() {
           </div>
 
           <div className="method-list">
-            {graphData.items.map((method) => (
+            {graphData.items.filter((m) => `${m.className}.${m.label}`.toLowerCase().includes(methodQuery.toLowerCase())).map((method) => (
               <button
                 key={method.id}
                 className={`method-list-item ${
@@ -1080,6 +1081,18 @@ function App() {
 
           <div className="graph-mode-toolbar">
             <span className="mode-label">VISUALIZATION</span>
+            <input type="search" className="method-search" list="method-options"
+              placeholder="Search method..." aria-label="Search method" value={methodQuery}
+              onChange={(e) => {
+                const text = e.target.value;
+                setMethodQuery(text);
+                const hit = graphData.items.find((m) => `${m.className}.${m.label}` === text);
+                const found = hit && findMethodById(hit.id);
+                if (found) { setClassFilter("All"); selectMethod(found); }
+              }} />
+            <datalist id="method-options">
+              {graphData.items.map((m) => <option key={m.id} value={`${m.className}.${m.label}`} />)}
+            </datalist>
             <select className="graph-mode-button" aria-label="Filter by class"
               value={classFilter} onChange={(e) => setClassFilter(e.target.value)}>
               <option value="All">All classes</option>
