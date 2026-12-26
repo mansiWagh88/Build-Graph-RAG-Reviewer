@@ -121,3 +121,19 @@ body .land-card { transition: transform .2s, box-shadow .2s; }
 body .land-card:hover { transform: translateY(-5px); box-shadow: 0 14px 34px rgba(209,138,77,.25); }
 body .land-btn.main { box-shadow: 0 10px 30px rgba(209,138,77,.4); }
 body .auth-card { box-shadow: 0 0 60px rgba(209,138,77,.22), 0 30px 60px rgba(0,0,0,.5); padding: 30px 30px; gap: 12px; }
+
+/* Round account menu */
+body .dock { width: auto; padding: 0; background: none; border: none; box-shadow: none; backdrop-filter: none; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.dock .orb { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; font: 800 24px inherit; font-family: inherit; color: #111; background: linear-gradient(135deg, #f0b27a, #c9763a); box-shadow: 0 8px 26px rgba(209,138,77,.55); }
+.dock .orb:hover { transform: scale(1.08); }
+.dock .menu { width: 250px; display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 18px; background: #11181d; border: 1px solid #d18a4d; box-shadow: 0 16px 40px rgba(0,0,0,.6); }
+.dock .menu small { color: #8fa0a8; }
+.dock .menu strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.dock .menu .btn { flex: none; width: 100%; }
+
+/* Equal front page boxes */
+body .land-steps, body .land-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+body .land-card { text-align: center; padding: 28px 22px; background: linear-gradient(160deg, #1a2228, #10171b); }
+body .land-card::before { content: "\25C8"; display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 50%; font-size: 24px; color: #111; background: linear-gradient(135deg, #f0b27a, #c9763a); }
+body .land-card:hover { border-color: #d18a4d; box-shadow: 0 16px 40px rgba(209,138,77,.35); }
+@media (max-width: 760px) { body .land-steps, body .land-cards { grid-template-columns: 1fr; } }

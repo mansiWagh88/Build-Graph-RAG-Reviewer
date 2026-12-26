@@ -46,6 +46,7 @@ export default function History({ apiUrl }) {
   const [items, setItems] = useState(null);
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState("");
+  const [menu, setMenu] = useState(false);
   const account = sessionStorage.getItem("account") || "user";
 
   async function open() {
@@ -71,15 +72,18 @@ export default function History({ apiUrl }) {
     <>
       <style>{styles}</style>
       <div className="dock">
-        <div className="who">
-          <div className="avatar">{account[0].toUpperCase()}</div>
-          <div><small>Signed in as</small><strong title={account}>{account}</strong></div>
-        </div>
-        <div className="row">
-          <button className="btn" onClick={open}>History</button>
-          <RecoveryCode apiUrl={apiUrl} />
-          <button className="btn out" onClick={logout}>Log out</button>
-        </div>
+        {menu && (
+          <div className="menu">
+            <small>Signed in as</small>
+            <strong title={account}>{account}</strong>
+            <button className="btn" onClick={() => { setMenu(false); open(); }}>History</button>
+            <RecoveryCode apiUrl={apiUrl} />
+            <button className="btn out" onClick={logout}>Log out</button>
+          </div>
+        )}
+        <button className="orb" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-label="Account menu">
+          {account[0].toUpperCase()}
+        </button>
       </div>
       {items && (
         <div className="drawer">
