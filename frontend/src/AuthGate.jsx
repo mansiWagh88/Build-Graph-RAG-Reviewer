@@ -94,20 +94,7 @@ export default function AuthGate({ apiUrl, children }) {
     return () => { script.onload = null; };
   }, []);
 
-  if (token) {
-    return (
-      <>
-        <div style={{ position: "fixed", bottom: 88, right: 24, zIndex: 1000, padding: "8px 16px", borderRadius: 999, background: "#fff", color: "#0b1633", fontWeight: 700, boxShadow: "0 6px 18px rgba(0,0,0,.5)" }}>
-          Signed in as {sessionStorage.getItem("account") || "user"}
-        </div>
-        <button style={{ position: "fixed", bottom: 24, right: 24, zIndex: 1000, padding: "12px 24px", borderRadius: 999, border: "2px solid #fff", background: "#c62828", color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer", boxShadow: "0 6px 18px rgba(0,0,0,.5)" }}
-          onClick={() => { sessionStorage.removeItem("token"); window.location.reload(); }}>
-          Log out
-        </button>
-        {children}
-      </>
-    );
-  }
+  if (token) return children;
 
   return (
     <div className="auth-page">

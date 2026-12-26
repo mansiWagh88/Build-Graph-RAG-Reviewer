@@ -17,11 +17,35 @@ window.fetch = async (url, options) => {
   return response;
 };
 
-const button = { padding: "8px 16px", borderRadius: 999, border: "none", background: "#0b7a53", color: "#fff", fontWeight: 700, cursor: "pointer" };
+const styles = `
+.dock, .drawer { font-family: inherit; color: #eef2f4; box-sizing: border-box; text-align: left; }
+.dock { position: fixed; right: 20px; bottom: 20px; z-index: 1000; width: 280px; padding: 14px; border-radius: 18px;
+  background: rgba(17,24,29,.94); border: 1px solid rgba(209,138,77,.45); box-shadow: 0 16px 40px rgba(0,0,0,.55); backdrop-filter: blur(10px); }
+.who { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.avatar { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #111; background: linear-gradient(135deg,#f0b27a,#c9763a); }
+.who small { display: block; color: #8fa0a8; }
+.who strong { display: block; max-width: 195px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.row { display: flex; gap: 8px; }
+.btn { flex: 1; padding: 10px 14px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; border: 1px solid #2f3b42; background: #1b252b; color: #eef2f4; transition: background .15s; }
+.btn:hover { border-color: #d18a4d; }
+.btn.out { background: rgba(239,68,68,.14); border-color: rgba(239,68,68,.55); color: #ff8a80; }
+.btn.out:hover { background: #c62828; color: #fff; }
+.btn:focus-visible { outline: 3px solid #d18a4d; outline-offset: 2px; }
+.drawer { position: fixed; top: 0; bottom: 0; right: 0; width: min(440px,100%); overflow: auto; z-index: 1100; padding: 22px; background: #0d1317; border-left: 1px solid rgba(209,138,77,.45); box-shadow: -20px 0 50px rgba(0,0,0,.6); }
+.head { display: flex; align-items: center; justify-content: space-between; }
+.head h2 { margin: 0; color: #eef2f4; }
+.head .btn, .entry .btn { flex: none; padding: 7px 14px; }
+.entry { margin-top: 14px; padding: 14px; border-radius: 14px; background: #141c21; border: 1px solid #263137; }
+.meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #8fa0a8; }
+.tag { color: #f0b27a; font-weight: 800; }
+.entry pre { white-space: pre-wrap; max-height: 130px; overflow: auto; padding: 10px; border-radius: 8px; background: #080c0e; color: #cfe3d8; font-size: 12px; }
+`;
 
 export default function History({ apiUrl }) {
   const [items, setItems] = useState(null);
   const [message, setMessage] = useState("");
+  const [copied, setCopied] = useState("");
+  const account = sessionStorage.getItem("account") || "user";
 
   async function open() {
     setMessage("Loading...");
@@ -31,25 +55,47 @@ export default function History({ apiUrl }) {
       if (!response.ok) throw new Error();
       const data = await response.json();
       setItems(data);
-      setMessage(data.length ? "" : "No history yet.");
+      setMessage(data.length ? "" : "No history yet. Analyze some code to start.");
     } catch {
       setMessage("Could not load history.");
     }
   }
 
+  function logout() {
+    sessionStorage.clear();
+    window.location.reload();
+  }
+
   return (
     <>
-      <button style={{ ...button, position: "fixed", bottom: 144, right: 24, zIndex: 1000 }} onClick={open}>History</button>
+      <style>{styles}</style>
+      <div className="dock">
+        <div className="who">
+          <div className="avatar">{account[0].toUpperCase()}</div>
+          <div><small>Signed in as</small><strong title={account}>{account}</strong></div>
+        </div>
+        <div className="row">
+          <button className="btn" onClick={open}>History</button>
+          <button className="btn out" onClick={logout}>Log out</button>
+        </div>
+      </div>
       {items && (
-        <div style={{ position: "fixed", top: 0, bottom: 0, right: 0, width: "min(420px, 100%)", overflow: "auto", zIndex: 1100, padding: 20, boxSizing: "border-box", background: "#fff", color: "#0b1633", textAlign: "left" }}>
-          <button style={button} onClick={() => setItems(null)}>Close</button>
-          <h2 style={{ color: "#0b1633" }}>Your history</h2>
+        <div className="drawer">
+          <div className="head">
+            <h2>Your history</h2>
+            <button className="btn" onClick={() => setItems(null)}>Close</button>
+          </div>
           <p>{message}</p>
           {items.map((item) => (
-            <div key={item.createdAt} style={{ borderTop: "1px solid #d5d8e3", padding: "12px 0" }}>
-              <strong>{new Date(item.createdAt).toLocaleString()}</strong>
-              <pre style={{ whiteSpace: "pre-wrap", maxHeight: 120, overflow: "auto" }}>{item.content}</pre>
-              <button style={button} onClick={() => navigator.clipboard.writeText(item.content)}>Copy</button>
+            <div className="entry" key={item.createdAt}>
+              <div className="meta">
+                <span className="tag">{item.content.startsWith("http") ? "REPOSITORY" : "JAVA CODE"}</span>
+                <span>{new Date(item.createdAt).toLocaleString()}</span>
+              </div>
+              <pre>{item.content}</pre>
+              <button className="btn" onClick={() => { navigator.clipboard.writeText(item.content); setCopied(item.createdAt); }}>
+                {copied === item.createdAt ? "Copied" : "Copy"}
+              </button>
             </div>
           ))}
         </div>
