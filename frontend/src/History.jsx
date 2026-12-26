@@ -1,3 +1,4 @@
+import { RecoveryCode } from "./Recovery.jsx";
 import { useState } from "react";
 
 const authFetch = window.fetch;
@@ -76,6 +77,7 @@ export default function History({ apiUrl }) {
         </div>
         <div className="row">
           <button className="btn" onClick={open}>History</button>
+          <RecoveryCode apiUrl={apiUrl} />
           <button className="btn out" onClick={logout}>Log out</button>
         </div>
       </div>

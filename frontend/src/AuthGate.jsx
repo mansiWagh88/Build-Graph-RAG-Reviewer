@@ -1,3 +1,4 @@
+import { ForgotPassword } from "./Recovery.jsx";
 import { useState, useEffect, useRef } from "react";
 
 const GOOGLE_CLIENT_ID = "411335291591-o3is7u3a3keubfnq53o7qsm05lcfgrtj.apps.googleusercontent.com";
@@ -148,6 +149,7 @@ export default function AuthGate({ apiUrl, children }) {
             onClick={() => send("register", { username: username.trim(), password })}>
             Create account
           </button>
+          <ForgotPassword apiUrl={apiUrl} />
           {error && <p className="auth-error" role="alert">{error}</p>}
         </form>
       </div>
