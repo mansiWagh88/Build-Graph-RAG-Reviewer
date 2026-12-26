@@ -62,5 +62,68 @@ npm install
 VITE_API_URL=http://localhost:8080 npm run dev
 ~~~
 
+## How it works
+1. **Parse:** JavaParser reads the code and finds classes, methods and calls.
+2. **Store:** each method becomes a node in Neo4j, and each call becomes a relationship.
+3. **Explore:** the React app draws the graph.
+4. **Analyze impact:** the app follows calls backwards from the selected method.
+5. **Review:** rule-based checks run, and Gemini receives the code with its call context.
+
+## Why a graph database?
+Code is naturally connected: methods call other methods. A graph database stores these links directly, so "what depends on this method?" is a simple query.
+
+## Tech stack
+| Layer | Technology |
+|---|---|
+| Frontend | React, Vite, React Flow |
+| Backend | Java 21, Spring Boot, Spring Security |
+| Code analysis | JavaParser, JGit |
+| Database | Neo4j |
+| AI | Google Gemini |
+| Email | Brevo |
+| Hosting | Vercel and Render |
+
+## API overview
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /api/auth/register, /login, /google | Sign up and sign in |
+| POST | /api/auth/forgot, /reset | Reset password |
+| POST | /api/code/analyze | Analyze pasted code |
+| POST | /api/code/analyze-project | Analyze a GitHub repository |
+| POST | /api/code/static-review | Rule-based review |
+| POST | /api/code/ai-review | Gemini review |
+| POST | /api/code/generate-tests | Generate test cases |
+| GET | /api/code/call-graph | Get your graph |
+| GET | /api/code/affected | Find affected methods |
+
+Endpoints under /api/code need a sign-in token.
+
+## Security
+- Passwords are stored as BCrypt hashes.
+- Sign-in uses JWT tokens that expire after one hour.
+- Email reset codes expire after 10 minutes.
+- Secret keys are read from environment variables.
+
+## Project structure
+~~~text
+Build-Graph-RAG-Reviewer
+|-- src/main/java/        Spring Boot backend
+|-- src/main/resources/   configuration
+|-- frontend/src/         React app
+|-- Dockerfile            deployment
+|-- build.gradle          dependencies
+~~~
+
+## Limitations
+- Only Java code is supported, and repositories must be public.
+- Rule-based checks can give false warnings.
+- Generated tests are shown but not run by the app.
+
+## Future scope
+- Pull request impact analysis
+- Saved projects that you can switch between
+- Safe sandbox for running generated tests
+- Support for more languages
+
 ## Author
 **Mansi Wagh**, Computer Engineering, NMIET
