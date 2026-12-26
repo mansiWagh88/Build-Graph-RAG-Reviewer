@@ -94,7 +94,7 @@ export default function AuthGate({ apiUrl, children }) {
   if (token) {
     return (
       <>
-        <button style={{ position: "fixed", bottom: 16, right: 16, zIndex: 1000 }}
+        <button style={{ position: "fixed", bottom: 24, right: 24, zIndex: 1000, padding: "12px 24px", borderRadius: 999, border: "2px solid #fff", background: "#c62828", color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer", boxShadow: "0 6px 18px rgba(0,0,0,.5)" }}
           onClick={() => { sessionStorage.removeItem("token"); window.location.reload(); }}>
           Log out
         </button>
