@@ -35,6 +35,20 @@ const styles = `
 .auth-card button:disabled { opacity: .6; cursor: wait; }
 .auth-card input:focus-visible, .auth-card button:focus-visible { outline: 3px solid #35c98f; outline-offset: 2px; }
 .auth-card .auth-error { color: #b3261e; margin: 0; }
+
+/* Graph viewer theme */
+.auth-page { background: radial-gradient(circle at top right, #2a1d15, #0d1317 50%, #090d10); }
+.auth-brand span { color: #d18a4d; }
+.auth-hero li::before { color: #d18a4d; }
+.auth-graph path { stroke: #d18a4d; }
+.auth-graph circle { fill: #141c21; stroke: #d18a4d; }
+.auth-card { background: #11181d; color: #eef2f4; border: 1px solid #263137; border-top: 4px solid #d18a4d; }
+.auth-card h1 { color: #eef2f4; }
+.auth-card p { color: #8fa0a8; }
+.auth-card input, .auth-card button { background: #0d1317; color: #eef2f4; border-color: #2f3b42; }
+.auth-card button.primary { background: linear-gradient(135deg, #e09a5c, #b96f35); border-color: #d18a4d; color: #111; }
+.auth-card input:focus-visible, .auth-card button:focus-visible { outline-color: #d18a4d; }
+.auth-card .auth-error { color: #ff8a80; }
 `;
 
 export default function AuthGate({ apiUrl, children }) {
