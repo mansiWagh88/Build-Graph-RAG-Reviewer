@@ -81,12 +81,13 @@ public class GeminiService {
 
         neo4jClient.query("""
                 MATCH (m:CodeMethod)
-                WHERE m.id IN $ids
+                WHERE m.id IN [x IN $ids | $owner + '::' + x]
                 OPTIONAL MATCH (m)-[:CALLS]->(c:CodeMethod)
                 RETURN m.id AS method,
                        collect(DISTINCT c.id) AS calls
                 """)
                 .bind(ids).to("ids")
+                .bind(org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getName()).to("owner")
                 .fetch().all()
                 .forEach(row -> graphContext.append(row).append('\n'));
 
