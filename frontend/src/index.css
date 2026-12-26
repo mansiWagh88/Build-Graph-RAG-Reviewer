@@ -113,27 +113,27 @@ code {
 .auth-google iframe { color-scheme: light; }
 
 /* Search box and page polish */
-.method-search { min-width: 230px; padding: 9px 14px; border-radius: 10px; border: 1px solid #a68a64; background: #1d2217; color: #eef2f4; font: inherit; }
+.method-search { min-width: 230px; padding: 9px 14px; border-radius: 10px; border: 1px solid #778da9; background: #0d1b2a; color: #eef2f4; font: inherit; }
 body .land-steps { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 32px; }
-body .land-steps div { flex: 1 1 220px; display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 14px; border: 1px dashed #a68a64; }
-body .land-steps b { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; background: #a68a64; color: #111; }
+body .land-steps div { flex: 1 1 220px; display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 14px; border: 1px dashed #778da9; }
+body .land-steps b { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; background: #778da9; color: #111; }
 body .land-card { transition: transform .2s, box-shadow .2s; }
-body .land-card:hover { transform: translateY(-5px); box-shadow: 0 14px 34px rgba(166,138,100,.25); }
-body .land-btn.main { box-shadow: 0 10px 30px rgba(166,138,100,.4); }
-body .auth-card { box-shadow: 0 0 60px rgba(166,138,100,.22), 0 30px 60px rgba(0,0,0,.5); padding: 30px 30px; gap: 12px; }
+body .land-card:hover { transform: translateY(-5px); box-shadow: 0 14px 34px rgba(119,141,169,.25); }
+body .land-btn.main { box-shadow: 0 10px 30px rgba(119,141,169,.4); }
+body .auth-card { box-shadow: 0 0 60px rgba(119,141,169,.22), 0 30px 60px rgba(0,0,0,.5); padding: 30px 30px; gap: 12px; }
 
 /* Round account menu */
 body .dock { width: auto; padding: 0; background: none; border: none; box-shadow: none; backdrop-filter: none; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
-.dock .orb { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; font: 800 24px inherit; font-family: inherit; color: #111; background: linear-gradient(135deg, #c2c5aa, #936639); box-shadow: 0 8px 26px rgba(166,138,100,.55); }
+.dock .orb { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; font: 800 24px inherit; font-family: inherit; color: #111; background: linear-gradient(135deg, #e0e1dd, #5c7a9c); box-shadow: 0 8px 26px rgba(119,141,169,.55); }
 .dock .orb:hover { transform: scale(1.08); }
-.dock .menu { width: 250px; display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 18px; background: #262d1e; border: 1px solid #a68a64; box-shadow: 0 16px 40px rgba(0,0,0,.6); }
+.dock .menu { width: 250px; display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 18px; background: #1b263b; border: 1px solid #778da9; box-shadow: 0 16px 40px rgba(0,0,0,.6); }
 .dock .menu small { color: #8fa0a8; }
 .dock .menu strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
 .dock .menu .btn { flex: none; width: 100%; }
 
 /* Equal front page boxes */
 body .land-steps, body .land-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-body .land-card { text-align: center; padding: 28px 22px; background: linear-gradient(160deg, #333d29, #262d1e); }
-body .land-card::before { content: "\25C8"; display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 50%; font-size: 24px; color: #111; background: linear-gradient(135deg, #c2c5aa, #936639); }
-body .land-card:hover { border-color: #a68a64; box-shadow: 0 16px 40px rgba(166,138,100,.35); }
+body .land-card { text-align: center; padding: 28px 22px; background: linear-gradient(160deg, #1b263b, #1b263b); }
+body .land-card::before { content: "\25C8"; display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 50%; font-size: 24px; color: #111; background: linear-gradient(135deg, #e0e1dd, #5c7a9c); }
+body .land-card:hover { border-color: #778da9; box-shadow: 0 16px 40px rgba(119,141,169,.35); }
 @media (max-width: 760px) { body .land-steps, body .land-cards { grid-template-columns: 1fr; } }

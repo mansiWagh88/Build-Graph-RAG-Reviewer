@@ -19,7 +19,7 @@ body,
 
 body {
   font-family: "Segoe UI", Arial, sans-serif;
-  background: #171b12;
+  background: #0a1420;
   color: #e5e7eb;
   overflow-x: hidden;
 }
@@ -35,7 +35,7 @@ button {
   grid-template-columns: 245px minmax(650px, 1fr) 330px;
   width: 100%;
   min-height: 100vh;
-  background: #171b12;
+  background: #0a1420;
 }
 
 /* =========================================
@@ -46,7 +46,7 @@ button {
   width: 100%;
   min-height: 100vh;
   background: #0d1419;
-  border-right: 1px solid #414833;
+  border-right: 1px solid #2c3e5a;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -57,7 +57,7 @@ button {
   align-items: center;
   gap: 12px;
   padding: 25px 20px;
-  border-bottom: 1px solid #414833;
+  border-bottom: 1px solid #2c3e5a;
 }
 
 .brand-icon {
@@ -67,7 +67,7 @@ button {
   align-items: center;
   justify-content: center;
   border-radius: 9px;
-  background: linear-gradient(135deg, #a68a64, #c2c5aa);
+  background: linear-gradient(135deg, #778da9, #e0e1dd);
   color: #101518;
   font-size: 23px;
   font-weight: 800;
@@ -79,7 +79,7 @@ button {
 }
 
 .brand h2 span {
-  color: #c2c5aa;
+  color: #e0e1dd;
 }
 
 .brand small {
@@ -126,9 +126,9 @@ button {
 }
 
 .nav-item.active {
-  background: rgba(166,138,100,.13);
-  border-color: rgba(166,138,100,.25);
-  color: #c2c5aa;
+  background: rgba(119,141,169,.13);
+  border-color: rgba(119,141,169,.25);
+  color: #e0e1dd;
 }
 
 .nav-symbol {
@@ -176,7 +176,7 @@ button {
   margin-left: auto;
   padding: 3px 7px;
   border-radius: 4px;
-  background: #414833;
+  background: #2c3e5a;
   color: #d9a36d;
 }
 
@@ -213,9 +213,9 @@ button {
 
 .method-list-item:hover,
 .method-list-item.chosen {
-  background: #333d29;
-  border-color: #656d4a;
-  color: #c2c5aa;
+  background: #1b263b;
+  border-color: #415a77;
+  color: #e0e1dd;
 }
 
 .method-dot {
@@ -223,7 +223,7 @@ button {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #a68a64;
+  background: #778da9;
 }
 
 .sidebar-footer {
@@ -231,7 +231,7 @@ button {
   align-items: center;
   gap: 10px;
   padding: 19px;
-  border-top: 1px solid #414833;
+  border-top: 1px solid #2c3e5a;
 }
 
 .sidebar-footer strong {
@@ -273,7 +273,7 @@ button {
   align-items: center;
   gap: 15px;
   padding-bottom: 22px;
-  border-bottom: 1px solid #414833;
+  border-bottom: 1px solid #2c3e5a;
 }
 
 .breadcrumb {
@@ -283,7 +283,7 @@ button {
 }
 
 .breadcrumb span {
-  color: #c2c5aa;
+  color: #e0e1dd;
 }
 
 .topbar h1 {
@@ -329,8 +329,8 @@ button {
 }
 
 .refresh-button:hover {
-  border-color: #a68a64;
-  color: #c2c5aa;
+  border-color: #778da9;
+  color: #e0e1dd;
 }
 
 /* =========================================
@@ -352,7 +352,7 @@ button {
   padding: 15px 13px;
   border: 1px solid #26343c;
   border-radius: 8px;
-  background: #262d1e;
+  background: #1b263b;
 }
 
 .stat-icon {
@@ -377,7 +377,7 @@ button {
 }
 
 .stat-icon.orange {
-  color: #c2c5aa;
+  color: #e0e1dd;
   background: #39291e;
 }
 
@@ -408,9 +408,9 @@ button {
   width: 100%;
   min-width: 0;
   margin-bottom: 24px;
-  border: 1px solid #414833;
+  border: 1px solid #2c3e5a;
   border-radius: 9px;
-  background: #171b12;
+  background: #0a1420;
   overflow: hidden;
 }
 
@@ -420,8 +420,8 @@ button {
   align-items: center;
   gap: 15px;
   padding: 17px 20px;
-  background: #262d1e;
-  border-bottom: 1px solid #414833;
+  background: #1b263b;
+  border-bottom: 1px solid #2c3e5a;
 }
 
 .graph-toolbar h2 {
@@ -457,7 +457,7 @@ button {
 }
 
 .legend-dot.normal {
-  background: #a68a64;
+  background: #778da9;
 }
 
 .legend-dot.affected-legend {
@@ -476,7 +476,7 @@ button {
   flex-wrap: wrap;
   gap: 9px;
   padding: 13px 18px;
-  border-bottom: 1px solid #414833;
+  border-bottom: 1px solid #2c3e5a;
   background: #0e171c;
 }
 
@@ -490,9 +490,9 @@ button {
 
 .graph-mode-button {
   padding: 8px 15px;
-  border: 1px solid #656d4a;
+  border: 1px solid #415a77;
   border-radius: 5px;
-  background: #333d29;
+  background: #1b263b;
   color: #aab6bb;
   font-size: 10px;
   font-weight: 600;
@@ -501,21 +501,21 @@ button {
 }
 
 .graph-mode-button:hover {
-  border-color: #a68a64;
+  border-color: #778da9;
   color: #fff;
 }
 
 .graph-mode-button.active {
-  border-color: #a68a64;
-  background: rgba(166,138,100,.15);
-  color: #c2c5aa;
-  box-shadow: 0 0 10px rgba(166,138,100,.1);
+  border-color: #778da9;
+  background: rgba(119,141,169,.15);
+  color: #e0e1dd;
+  box-shadow: 0 0 10px rgba(119,141,169,.1);
 }
 
 .mode-notice {
   padding: 10px 18px;
   color: #d9b783;
-  background: rgba(166,138,100,.08);
+  background: rgba(119,141,169,.08);
   border-bottom: 1px solid #423323;
   font-size: 10px;
 }
@@ -527,7 +527,7 @@ button {
   height: 760px;
   min-height: 650px;
   position: relative;
-  background-color: #171b12;
+  background-color: #0a1420;
   background-image:
     radial-gradient(circle, #303b42 1px, transparent 1px);
   background-size: 25px 25px;
@@ -551,16 +551,16 @@ button {
 }
 
 .react-flow__controls {
-  border: 1px solid #656d4a;
+  border: 1px solid #415a77;
   border-radius: 7px;
   overflow: hidden;
   box-shadow: 0 4px 15px rgba(0,0,0,.3);
 }
 
 .react-flow__controls-button {
-  background: #333d29;
+  background: #1b263b;
   color: #d9e1e4;
-  border-bottom: 1px solid #656d4a;
+  border-bottom: 1px solid #415a77;
   fill: #d9e1e4;
 }
 
@@ -569,18 +569,18 @@ button {
 }
 
 .react-flow__minimap {
-  background: #262d1e;
-  border: 1px solid #656d4a;
+  background: #1b263b;
+  border: 1px solid #415a77;
   border-radius: 7px;
 }
 
 .react-flow__edge-path {
-  stroke: #a68a64;
+  stroke: #778da9;
   stroke-width: 2;
 }
 
 .react-flow__arrowhead {
-  fill: #a68a64;
+  fill: #778da9;
 }
 
 .react-flow__attribution {
@@ -597,15 +597,15 @@ button {
   padding: 14px;
   border: 1px solid #bb7541;
   border-radius: 9px;
-  background: linear-gradient(145deg, #1b2429, #262d1e);
+  background: linear-gradient(145deg, #1b2429, #1b263b);
   box-shadow: 0 5px 18px rgba(0,0,0,.35);
   color: #e6edef;
   transition: .2s ease;
 }
 
 .method-node:hover {
-  border-color: #c2c5aa;
-  box-shadow: 0 0 18px rgba(166,138,100,.2);
+  border-color: #e0e1dd;
+  box-shadow: 0 0 18px rgba(119,141,169,.2);
 }
 
 .method-node.selected {
@@ -634,7 +634,7 @@ button {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #a68a64;
+  background: #778da9;
 }
 
 .method-node.selected .node-indicator {
@@ -663,8 +663,8 @@ button {
 .method-node .react-flow__handle {
   width: 8px;
   height: 8px;
-  border: 1px solid #c2c5aa;
-  background: #a68a64;
+  border: 1px solid #e0e1dd;
+  background: #778da9;
 }
 
 /* =========================================
@@ -707,7 +707,7 @@ button {
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   align-content: start;
   gap: 18px;
-  background-color: #171b12;
+  background-color: #0a1420;
   background-image: radial-gradient(circle, #343a3f 1px, transparent 1px);
   background-size: 24px 24px;
 }
@@ -717,7 +717,7 @@ button {
   padding: 17px;
   border: 1px solid #303a40;
   border-radius: 9px;
-  background: #262d1e;
+  background: #1b263b;
   box-shadow: 0 8px 25px rgba(0,0,0,.2);
 }
 
@@ -728,7 +728,7 @@ button {
   padding-bottom: 13px;
   margin-bottom: 10px;
   border-bottom: 1px solid #303a40;
-  color: #c2c5aa;
+  color: #e0e1dd;
 }
 
 .code-class-heading strong {
@@ -781,9 +781,9 @@ button {
 
 .code-section {
   padding: 20px;
-  border: 1px solid #414833;
+  border: 1px solid #2c3e5a;
   border-radius: 9px;
-  background: #262d1e;
+  background: #1b263b;
 }
 
 .section-heading {
@@ -808,7 +808,7 @@ button {
   padding: 5px 9px;
   border: 1px solid #3d4b52;
   border-radius: 5px;
-  color: #c2c5aa;
+  color: #e0e1dd;
   font-size: 9px;
   font-weight: 700;
 }
@@ -817,11 +817,11 @@ button {
   width: 100%;
   min-height: 230px;
   padding: 17px;
-  border: 1px solid #656d4a;
+  border: 1px solid #415a77;
   border-radius: 7px;
   outline: none;
   resize: vertical;
-  background: #171b12;
+  background: #0a1420;
   color: #c8e6d2;
   font-family: Consolas, monospace;
   font-size: 12px;
@@ -829,8 +829,8 @@ button {
 }
 
 .source-editor:focus {
-  border-color: #a68a64;
-  box-shadow: 0 0 0 2px rgba(166,138,100,.1);
+  border-color: #778da9;
+  box-shadow: 0 0 0 2px rgba(119,141,169,.1);
 }
 
 .source-editor::placeholder {
@@ -844,9 +844,9 @@ button {
   gap: 8px;
   margin-top: 14px;
   padding: 11px 18px;
-  border: 1px solid #a68a64;
+  border: 1px solid #778da9;
   border-radius: 6px;
-  background: linear-gradient(135deg, #a68a64, #b96d37);
+  background: linear-gradient(135deg, #778da9, #b96d37);
   color: #111518;
   font-size: 11px;
   font-weight: 700;
@@ -856,7 +856,7 @@ button {
 
 .action-button:hover {
   filter: brightness(1.12);
-  box-shadow: 0 0 15px rgba(166,138,100,.2);
+  box-shadow: 0 0 15px rgba(119,141,169,.2);
 }
 
 .action-button:disabled {
@@ -879,7 +879,7 @@ button {
 }
 
 .secondary-button:hover {
-  border-color: #a68a64;
+  border-color: #778da9;
 }
 
 .full-button {
@@ -896,7 +896,7 @@ button {
   min-width: 0;
   min-height: 100vh;
   background: #0e151a;
-  border-left: 1px solid #414833;
+  border-left: 1px solid #2c3e5a;
   overflow: hidden;
 }
 
@@ -906,7 +906,7 @@ button {
   justify-content: space-between;
   gap: 10px;
   padding: 23px 17px;
-  border-bottom: 1px solid #414833;
+  border-bottom: 1px solid #2c3e5a;
 }
 
 .ai-label {
@@ -929,8 +929,8 @@ button {
   padding: 6px 8px;
   border: 1px solid #684c32;
   border-radius: 5px;
-  background: rgba(166,138,100,.1);
-  color: #c2c5aa;
+  background: rgba(119,141,169,.1);
+  color: #e0e1dd;
   font-size: 8px;
   font-weight: 700;
   white-space: nowrap;
@@ -939,7 +939,7 @@ button {
 .inspector-tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-bottom: 1px solid #414833;
+  border-bottom: 1px solid #2c3e5a;
 }
 
 .tab {
@@ -953,13 +953,13 @@ button {
 }
 
 .tab:hover {
-  color: #c2c5aa;
+  color: #e0e1dd;
 }
 
 .tab.active-tab {
-  border-bottom-color: #a68a64;
-  color: #c2c5aa;
-  background: rgba(166,138,100,.06);
+  border-bottom-color: #778da9;
+  color: #e0e1dd;
+  background: rgba(119,141,169,.06);
 }
 
 .inspector-content {
@@ -970,13 +970,13 @@ button {
 
 .detail-card {
   padding: 17px;
-  border: 1px solid #656d4a;
+  border: 1px solid #415a77;
   border-radius: 8px;
-  background: #333d29;
+  background: #1b263b;
 }
 
 .detail-label {
-  color: #c2c5aa;
+  color: #e0e1dd;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -999,7 +999,7 @@ button {
 .detail-block {
   margin-top: 20px;
   padding-bottom: 17px;
-  border-bottom: 1px solid #414833;
+  border-bottom: 1px solid #2c3e5a;
 }
 
 .detail-block h3 {
@@ -1016,7 +1016,7 @@ button {
 
 .impact-number {
   margin: 9px 0;
-  color: #c2c5aa;
+  color: #e0e1dd;
   font-size: 31px;
   font-weight: 700;
 }
@@ -1064,9 +1064,9 @@ button {
   margin-top: 13px;
   padding: 13px;
   overflow: auto;
-  border: 1px solid #656d4a;
+  border: 1px solid #415a77;
   border-radius: 6px;
-  background: #171b12;
+  background: #0a1420;
   color: #c6dfce;
   font-family: Consolas, monospace;
   font-size: 10px;
@@ -1080,7 +1080,7 @@ button {
   align-items: center;
   gap: 8px;
   padding: 15px;
-  border-top: 1px solid #414833;
+  border-top: 1px solid #2c3e5a;
   color: #819099;
   font-size: 9px;
 }
@@ -1133,7 +1133,7 @@ button {
   .inspector {
     grid-column: 1 / -1;
     min-height: 450px;
-    border-top: 1px solid #414833;
+    border-top: 1px solid #2c3e5a;
     border-left: none;
   }
 
@@ -1201,14 +1201,14 @@ button {
   padding: 11px 12px;
   border: 1px solid #303b40;
   border-radius: 7px;
-  background: #262d1e;
+  background: #1b263b;
   color: #e5e7eb;
   font-size: 13px;
   outline: none;
 }
 
 .github-form-input:focus {
-  border-color: #a68a64;
+  border-color: #778da9;
 }
 
 .github-form-input::placeholder {
@@ -1225,14 +1225,14 @@ html {
 }
 
 ::selection {
-  background: rgba(166,138,100, 0.3);
+  background: rgba(119,141,169, 0.3);
   color: #ffffff;
 }
 
 /* Better scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #46545c #171b12;
+  scrollbar-color: #46545c #0a1420;
 }
 
 /* Improved workspace spacing */
@@ -1253,7 +1253,7 @@ html {
 }
 
 .mini-stat:hover {
-  border-color: #a68a64;
+  border-color: #778da9;
   box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
 }
 
@@ -1282,7 +1282,7 @@ button:active:not(:disabled) {
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #a68a64;
+  outline: 2px solid #778da9;
   outline-offset: 2px;
 }
 
@@ -1308,7 +1308,7 @@ button:disabled {
 
 .output-box,
 .source-editor {
-  border-color: #656d4a;
+  border-color: #415a77;
 }
 
 /* Improved finding and detail cards */
@@ -1327,8 +1327,8 @@ button:disabled {
 }
 
 .github-form-input:focus {
-  border-color: #a68a64;
-  box-shadow: 0 0 0 3px rgba(166,138,100, 0.1);
+  border-color: #778da9;
+  box-shadow: 0 0 0 3px rgba(119,141,169, 0.1);
 }
 
 /* Better graph toolbar on smaller screens */
@@ -1348,7 +1348,7 @@ button:disabled {
 
 .method-list-item:focus-visible,
 .code-method-row:focus-visible {
-  outline: 2px solid #a68a64;
+  outline: 2px solid #778da9;
   outline-offset: 2px;
 }
 
@@ -1361,7 +1361,7 @@ button:disabled {
   .inspector {
     grid-column: 1 / -1;
     min-height: 500px;
-    border-top: 1px solid #414833;
+    border-top: 1px solid #2c3e5a;
     border-left: none;
   }
 
@@ -1459,12 +1459,12 @@ button:disabled {
   margin-bottom: 14px;
   border: 1px solid #354047;
   border-radius: 9px;
-  background: #262d1e;
+  background: #1b263b;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .finding-card:hover {
-  border-color: #a68a64;
+  border-color: #778da9;
   transform: translateY(-2px);
 }
 
@@ -1495,7 +1495,7 @@ button:disabled {
 
 .finding-line {
   margin-bottom: 12px;
-  color: #a68a64;
+  color: #778da9;
   font-size: 11px;
 }
 

@@ -38,17 +38,17 @@ const styles = `
 .auth-card .auth-error { color: #b3261e; margin: 0; }
 
 /* Graph viewer theme */
-.auth-page { background: radial-gradient(circle at top right, #582f0e, #1d2217 50%, #171b12); }
-.auth-brand span { color: #a68a64; }
-.auth-hero li::before { color: #a68a64; }
-.auth-graph path { stroke: #a68a64; }
-.auth-graph circle { fill: #333d29; stroke: #a68a64; }
-.auth-card { background: #262d1e; color: #eef2f4; border: 1px solid #414833; border-top: 4px solid #a68a64; }
+.auth-page { background: radial-gradient(circle at top right, #1b263b, #0d1b2a 50%, #0a1420); }
+.auth-brand span { color: #778da9; }
+.auth-hero li::before { color: #778da9; }
+.auth-graph path { stroke: #778da9; }
+.auth-graph circle { fill: #1b263b; stroke: #778da9; }
+.auth-card { background: #1b263b; color: #eef2f4; border: 1px solid #2c3e5a; border-top: 4px solid #778da9; }
 .auth-card h1 { color: #eef2f4; }
 .auth-card p { color: #8fa0a8; }
-.auth-card input, .auth-card button { background: #1d2217; color: #eef2f4; border-color: #656d4a; }
-.auth-card button.primary { background: linear-gradient(135deg, #b6ad90, #936639); border-color: #a68a64; color: #111; }
-.auth-card input:focus-visible, .auth-card button:focus-visible { outline-color: #a68a64; }
+.auth-card input, .auth-card button { background: #0d1b2a; color: #eef2f4; border-color: #415a77; }
+.auth-card button.primary { background: linear-gradient(135deg, #8da1bd, #5c7a9c); border-color: #778da9; color: #111; }
+.auth-card input:focus-visible, .auth-card button:focus-visible { outline-color: #778da9; }
 .auth-card .auth-error { color: #ff8a80; }
 
 .pw { position: relative; }
