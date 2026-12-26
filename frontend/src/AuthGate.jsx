@@ -49,6 +49,11 @@ const styles = `
 .auth-card button.primary { background: linear-gradient(135deg, #e09a5c, #b96f35); border-color: #d18a4d; color: #111; }
 .auth-card input:focus-visible, .auth-card button:focus-visible { outline-color: #d18a4d; }
 .auth-card .auth-error { color: #ff8a80; }
+
+.pw { position: relative; }
+.auth-card .pw input { padding-right: 52px; }
+.auth-card .pw button.eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: auto;
+  padding: 8px; border: none; background: transparent; box-shadow: none; display: flex; color: #8fa0a8; }
 `;
 
 export default function AuthGate({ apiUrl, children }) {
@@ -58,6 +63,7 @@ export default function AuthGate({ apiUrl, children }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const googleRef = useRef(null);
+  const [show, setShow] = useState(false);
 
   async function send(path, body) {
     setBusy(true);
@@ -122,9 +128,19 @@ export default function AuthGate({ apiUrl, children }) {
           <div className="auth-google" ref={googleRef} />
           <input aria-label="Username" placeholder="Username" autoComplete="username"
             value={username} onChange={(e) => setUsername(e.target.value)} />
-          <input aria-label="Password" type="password" placeholder="Password (8+ characters)"
-            autoComplete="current-password" value={password}
-            onChange={(e) => setPassword(e.target.value)} />
+          <div className="pw">
+            <input aria-label="Password" type={show ? "text" : "password"} placeholder="Password (8+ characters)"
+              autoComplete="current-password" value={password}
+              onChange={(e) => setPassword(e.target.value)} />
+            <button type="button" className="eye" onClick={() => setShow(!show)}
+              aria-label={show ? "Hide password" : "Show password"}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                <circle cx="12" cy="12" r="3" />
+                {!show && <path d="M4 4l16 16" />}
+              </svg>
+            </button>
+          </div>
           <button type="submit" className="primary" disabled={busy}>
             {busy ? "Please wait..." : "Sign in"}
           </button>
