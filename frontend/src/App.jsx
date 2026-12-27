@@ -22,7 +22,7 @@ const API_BASE_URL = import.meta.env.VITE_API_URL
 
 async function askAi(path, task, language, sourceCode) {
   const java = language === "Java";
-  const response = await fetch(`${API_BASE_URL}/api/code/${java ? path : "multi"}`, {
+  const response = await fetch(`${API_BASE_URL}/api/code/${java ? path : task === "analyze" ? "multi-analyze" : "multi"}`, {
     method: "POST",
     headers: { "Content-Type": java ? "text/plain" : "application/json" },
     body: java ? sourceCode : JSON.stringify({ language, code: sourceCode, task })
@@ -361,18 +361,7 @@ function App() {
     setAnalysisResult("");
 
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/code/analyze`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "text/plain"
-          },
-          body: sourceCode
-        }
-      );
-
-      const result = await response.text();
+      const { response, result } = await askAi("analyze", "analyze", language, sourceCode);
 
       if (!response.ok) {
         throw new Error(result || "Java analysis failed.");
@@ -1321,11 +1310,11 @@ function App() {
           <button
             className="action-button"
             onClick={runJavaAnalysis}
-            disabled={analyzingCode || language !== "Java"}
+            disabled={analyzingCode}
           >
             {analyzingCode
-              ? "Analyzing Java..."
-              : "⚙ Analyze Java Code"}
+              ? "Analyzing..."
+              : "⚙ Analyze Code"}
           </button>
 
           {analysisError && (
