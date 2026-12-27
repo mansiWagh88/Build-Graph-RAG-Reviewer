@@ -145,3 +145,5 @@ body .lang-select:hover, body .lang-select:focus-visible { border-color: #e0e1dd
 body .lang-select option { background: #0d1b2a; color: #e0e1dd; }
 body .code-section .action-button { background: #778da9; border-color: #778da9; color: #0d1b2a; margin: 6px; }
 body .code-section .action-button:disabled { opacity: .4; cursor: not-allowed; }
+
+body .action-button { background: #778da9; border-color: #778da9; color: #0d1b2a; }

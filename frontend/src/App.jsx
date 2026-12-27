@@ -48,7 +48,7 @@ function MethodNode({ data }) {
             ? "SELECTED"
             : data.affected
             ? "AFFECTED"
-            : "JAVA METHOD"}
+            : "FUNCTION"}
         </span>
       </div>
 
@@ -903,7 +903,7 @@ function App() {
 
           <div className="explorer-heading">
             <span>▾</span>
-            JAVA METHODS
+            FUNCTIONS
             <span className="count">
               {graphData.items.length}
             </span>
