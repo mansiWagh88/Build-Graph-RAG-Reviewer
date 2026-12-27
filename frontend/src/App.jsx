@@ -1285,19 +1285,17 @@ function App() {
             <div>
               <h2>Source Code Analyzer</h2>
               <p>
-                Submit Java source code for analysis and Gemini review
+                Choose a language, then paste your code
               </p>
             </div>
 
-            <span className="language-tag">JAVA</span>
-          </div>
-
-          <select className="graph-mode-button" aria-label="Programming language"
+            <select className="lang-select" aria-label="Programming language"
             value={language} onChange={(e) => setLanguage(e.target.value)}>
             {["Java", "Python", "JavaScript", "TypeScript", "C", "C++", "C#", "Go", "PHP"].map((name) => (
               <option key={name}>{name}</option>
             ))}
           </select>
+          </div>
 
           <textarea
             className="source-editor"

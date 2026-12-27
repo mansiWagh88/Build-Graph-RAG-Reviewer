@@ -137,3 +137,11 @@ body .land-card { text-align: center; padding: 28px 22px; background: linear-gra
 body .land-card::before { content: "\25C8"; display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 50%; font-size: 24px; color: #111; background: linear-gradient(135deg, #e0e1dd, #5c7a9c); }
 body .land-card:hover { border-color: #778da9; box-shadow: 0 16px 40px rgba(119,141,169,.35); }
 @media (max-width: 760px) { body .land-steps, body .land-cards { grid-template-columns: 1fr; } }
+
+/* Language dropdown and buttons */
+body .lang-select { appearance: none; min-width: 180px; padding: 12px 44px 12px 18px; border-radius: 999px; border: 1px solid #778da9; cursor: pointer; font: inherit; font-weight: 700; color: #e0e1dd;
+  background: #0d1b2a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23e0e1dd' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 18px center; }
+body .lang-select:hover, body .lang-select:focus-visible { border-color: #e0e1dd; outline: none; box-shadow: 0 0 0 3px rgba(119,141,169,.35); }
+body .lang-select option { background: #0d1b2a; color: #e0e1dd; }
+body .code-section .action-button { background: #778da9; border-color: #778da9; color: #0d1b2a; margin: 6px; }
+body .code-section .action-button:disabled { opacity: .4; cursor: not-allowed; }
