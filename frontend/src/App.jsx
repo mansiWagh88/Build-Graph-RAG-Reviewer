@@ -454,18 +454,7 @@ function App() {
     setActiveTab("review");
 
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/code/static-review`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "text/plain"
-          },
-          body: sourceCode
-        }
-      );
-
-      const result = await response.text();
+      const { response, result } = await askAi("static-review", "static", language, sourceCode);
 
       if (!response.ok) {
         throw new Error(result || "Static code review failed.");
@@ -1326,7 +1315,7 @@ function App() {
           <button
             className="action-button"
             onClick={runStaticReview}
-            disabled={staticReviewing || language !== "Java"}
+            disabled={staticReviewing}
           >
             {staticReviewing
               ? "Running Static Review..."
@@ -1492,7 +1481,7 @@ function App() {
                 <button
                   className="action-button full-button"
                   onClick={runStaticReview}
-                  disabled={staticReviewing || language !== "Java"}
+                  disabled={staticReviewing}
                 >
                   {staticReviewing
                     ? "Analyzing..."
