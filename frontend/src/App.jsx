@@ -20,6 +20,18 @@ const API_BASE_URL = import.meta.env.VITE_API_URL
    METHOD NODE
 ========================================= */
 
+async function askAi(path, task, language, sourceCode) {
+  const java = language === "Java";
+  const response = await fetch(`${API_BASE_URL}/api/code/${java ? path : "multi"}`, {
+    method: "POST",
+    headers: { "Content-Type": java ? "text/plain" : "application/json" },
+    body: java ? sourceCode : JSON.stringify({ language, code: sourceCode, task })
+  });
+  let result = await response.text();
+  if (!java && response.ok) result = JSON.parse(result).result;
+  return { response, result };
+}
+
 function MethodNode({ data }) {
   return (
     <div
@@ -202,6 +214,7 @@ function App() {
   /* SOURCE CODE STATE */
 
   const [sourceCode, setSourceCode] = useState("");
+  const [language, setLanguage] = useState("Java");
 
   const [analyzingCode, setAnalyzingCode] = useState(false);
   const [analysisResult, setAnalysisResult] = useState("");
@@ -500,18 +513,7 @@ function App() {
     setActiveTab("review");
 
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/code/ai-review`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "text/plain"
-          },
-          body: sourceCode
-        }
-      );
-
-      const result = await response.text();
+      const { response, result } = await askAi("ai-review", "review", language, sourceCode);
 
       if (!response.ok) {
         throw new Error(result || "Gemini review failed.");
@@ -545,18 +547,7 @@ function App() {
     setActiveTab("tests");
 
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/code/generate-tests`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "text/plain"
-          },
-          body: sourceCode
-        }
-      );
-
-      const result = await response.text();
+      const { response, result } = await askAi("generate-tests", "tests", language, sourceCode);
 
       if (!response.ok) {
         throw new Error(result || "Test generation failed.");
@@ -1312,18 +1303,25 @@ function App() {
             <span className="language-tag">JAVA</span>
           </div>
 
+          <select className="graph-mode-button" aria-label="Programming language"
+            value={language} onChange={(e) => setLanguage(e.target.value)}>
+            {["Java", "Python", "JavaScript", "TypeScript", "C", "C++", "C#", "Go", "PHP"].map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
+
           <textarea
             className="source-editor"
             value={sourceCode}
             onChange={(e) => setSourceCode(e.target.value)}
-            placeholder="// Paste your Java source code here..."
+            placeholder="// Paste your source code here..."
             spellCheck="false"
           />
 
           <button
             className="action-button"
             onClick={runJavaAnalysis}
-            disabled={analyzingCode}
+            disabled={analyzingCode || language !== "Java"}
           >
             {analyzingCode
               ? "Analyzing Java..."
@@ -1341,7 +1339,7 @@ function App() {
           <button
             className="action-button"
             onClick={runStaticReview}
-            disabled={staticReviewing}
+            disabled={staticReviewing || language !== "Java"}
           >
             {staticReviewing
               ? "Running Static Review..."
@@ -1507,7 +1505,7 @@ function App() {
                 <button
                   className="action-button full-button"
                   onClick={runStaticReview}
-                  disabled={staticReviewing}
+                  disabled={staticReviewing || language !== "Java"}
                 >
                   {staticReviewing
                     ? "Analyzing..."
