@@ -682,10 +682,10 @@ function App() {
             animated: true,
             markerEnd: {
               type: MarkerType.ArrowClosed,
-              color: "#778da9"
+              color: "#8b3dd6"
             },
             style: {
-              stroke: "#778da9",
+              stroke: "#8b3dd6",
               strokeWidth: 2
             }
           });
@@ -1210,7 +1210,7 @@ function App() {
                         ? "#67d69b"
                         : node.data?.affected
                         ? "#ffb703"
-                        : "#778da9"
+                        : "#8b3dd6"
                     }
                     maskColor="rgba(5, 8, 10, 0.75)"
                   />
