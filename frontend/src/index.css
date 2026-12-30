@@ -157,3 +157,16 @@ body .land-pill { display: inline-block; padding: 8px 18px; margin-bottom: 20px;
 body .land h1 span, body .land-brand span, body .auth-brand span { background: linear-gradient(90deg, #a855f7, #3b5bdb); -webkit-background-clip: text; background-clip: text; color: transparent; }
 body .land-card { background: #121016; border: 1px solid #2a2233; border-radius: 22px; }
 body .land-btn.main, body .action-button, body .code-section .action-button, body .auth-card button.primary { background: #8b3dd6; border-color: #8b3dd6; color: #fff; box-shadow: 0 8px 24px rgba(139,61,214,.4); }
+
+/* 3D design */
+body .land-card, body .auth-card, body .mini-stat { transition: transform .15s ease-out, box-shadow .2s; box-shadow: 0 2px 0 #2a2233, 0 18px 36px rgba(0,0,0,.55); }
+body .land-hero svg { filter: drop-shadow(0 30px 24px rgba(139,61,214,.35)); transform: perspective(900px) rotateX(18deg) rotateY(-14deg); }
+body .react-flow .method-node { background: radial-gradient(circle at 32% 28%, #6d4a9c, #2a1b40 55%, #100a1a); box-shadow: inset -8px -10px 22px rgba(0,0,0,.6), 0 16px 22px rgba(0,0,0,.6); }
+body .react-flow .method-node.selected { background: radial-gradient(circle at 32% 28%, #67d69b, #1d5c40 55%, #0c2418); }
+body .react-flow .method-node.affected { background: radial-gradient(circle at 32% 28%, #f08a70, #7a2f20 55%, #2a100b); }
+body .action-button, body .land-btn.main, body .auth-card button.primary { box-shadow: 0 6px 0 #5a2492, 0 14px 24px rgba(0,0,0,.45); transition: transform .1s, box-shadow .1s; }
+body .action-button:active, body .land-btn.main:active, body .auth-card button.primary:active { transform: translateY(5px); box-shadow: 0 1px 0 #5a2492; }
+@media (prefers-reduced-motion: no-preference) {
+  body .land-hero svg { animation: float3d 7s ease-in-out infinite; }
+  @keyframes float3d { 50% { transform: perspective(900px) rotateX(10deg) rotateY(14deg) translateY(-14px); } }
+}
